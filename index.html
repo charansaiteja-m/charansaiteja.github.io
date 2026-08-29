@@ -13,739 +13,836 @@ content="M Charan Sai Teja - Computer Science Undergraduate Portfolio">
 <style>
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 :root {
-    --black: #050507;
-    --black-light: #0b0b10;
-    --white: #ffffff;
-    --white-soft: #dcdce4;
-    --lavender: #b9a7ff;
-    --lavender-light: #d8ceff;
-    --lavender-dark: #7d6ac7;
-    --glass: rgba(255,255,255,0.045);
-    --glass-strong: rgba(255,255,255,0.075);
-    --border: rgba(255,255,255,0.12);
+    --black: #050507;
+    --black-light: #0b0b10;
+    --white: #ffffff;
+    --white-soft: #dcdce4;
+    --lavender: #b9a7ff;
+    --lavender-light: #d8ceff;
+    --lavender-dark: #7d6ac7;
+    --glass: rgba(255,255,255,0.045);
+    --glass-strong: rgba(255,255,255,0.075);
+    --border: rgba(255,255,255,0.12);
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--white);
-    background: var(--black);
-    overflow-x: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--white);
+    background: var(--black);
+    overflow-x: hidden;
 }
 
 body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -10;
-    pointer-events: none;
-    background:
-        radial-gradient(
-            circle at 50% 20%,
-            rgba(185,167,255,0.10),
-            transparent 32%
-        ),
-        radial-gradient(
-            circle at 10% 80%,
-            rgba(185,167,255,0.05),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 90% 70%,
-            rgba(185,167,255,0.05),
-            transparent 25%
-        );
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(185,167,255,0.10),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 10% 80%,
+            rgba(185,167,255,0.05),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 90% 70%,
+            rgba(185,167,255,0.05),
+            transparent 25%
+        );
 }
 
 body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -9;
-    pointer-events: none;
-    opacity: 0.25;
-    background-image:
-        linear-gradient(
-            rgba(255,255,255,0.025) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(255,255,255,0.025) 1px,
-            transparent 1px
-        );
-    background-size: 60px 60px;
-    mask-image: linear-gradient(
-        to bottom,
-        black,
-        transparent 85%
-    );
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -9;
+    pointer-events: none;
+    opacity: 0.25;
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        );
+    background-size: 60px 60px;
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent 85%
+    );
 }
 
 ::-webkit-scrollbar {
-    width: 7px;
+    width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--black);
+    background: var(--black);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--lavender-dark);
-    border-radius: 20px;
+    background: var(--lavender-dark);
+    border-radius: 20px;
 }
 
 
 /* ================= NAVBAR ================= */
 
 nav {
-    position: fixed;
-    top: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 92%;
-    max-width: 1150px;
-    padding: 14px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(5,5,7,0.72);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border-radius: 18px;
-    z-index: 9999;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    max-width: 1150px;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(5,5,7,0.72);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 18px;
+    z-index: 9999;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -1px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
 }
 
 .logo span {
-    color: var(--lavender);
-    text-shadow: 0 0 20px rgba(185,167,255,0.45);
+    color: var(--lavender);
+    text-shadow: 0 0 20px rgba(185,167,255,0.45);
 }
 
 nav ul {
-    display: flex;
-    list-style: none;
-    gap: 28px;
+    display: flex;
+    list-style: none;
+    gap: 28px;
 }
 
 nav ul a {
-    text-decoration: none;
-    color: #85858f;
-    font-size: 13px;
-    transition: 0.3s;
+    text-decoration: none;
+    color: #85858f;
+    font-size: 13px;
+    transition: 0.3s;
 }
 
 nav ul a:hover {
-    color: var(--white);
-    text-shadow: 0 0 15px rgba(185,167,255,0.5);
+    color: var(--white);
+    text-shadow: 0 0 15px rgba(185,167,255,0.5);
 }
 
 .nav-button {
-    padding: 9px 18px;
-    border-radius: 30px;
-    text-decoration: none;
-    color: var(--black);
-    font-size: 12px;
-    font-weight: 700;
-    background: var(--lavender);
-    transition: 0.3s;
+    padding: 9px 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: var(--black);
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--lavender);
+    transition: 0.3s;
 }
 
 .nav-button:hover {
-    background: var(--lavender-light);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(185,167,255,0.2);
+    background: var(--lavender-light);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(185,167,255,0.2);
 }
 
 
 /* ================= SECTIONS ================= */
 
 section {
-    min-height: 100vh;
-    padding: 120px 7% 80px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    min-height: 100vh;
+    padding: 120px 7% 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .container {
-    width: 100%;
-    max-width: 1150px;
-    margin: auto;
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
 }
 
 
 /* ================= GLASS ================= */
 
 .glass {
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255,255,255,0.065),
-            rgba(255,255,255,0.025)
-        );
-    border: 1px solid var(--border);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    box-shadow:
-        inset 0 1px rgba(255,255,255,0.06),
-        0 25px 70px rgba(0,0,0,0.45);
-    border-radius: 26px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.065),
+            rgba(255,255,255,0.025)
+        );
+    border: 1px solid var(--border);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow:
+        inset 0 1px rgba(255,255,255,0.06),
+        0 25px 70px rgba(0,0,0,0.45);
+    border-radius: 26px;
 }
 
 
 /* ================= HERO ================= */
 
 .hero {
-    min-height: 100vh;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-top: 100px;
+    min-height: 100vh;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 100px;
 }
 
 .hero-inner {
-    width: 100%;
-    max-width: 900px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
 .status {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    padding: 8px 16px;
-    border: 1px solid var(--border);
-    background: var(--glass);
-    border-radius: 30px;
-    color: var(--white-soft);
-    font-size: 12px;
-    margin-bottom: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    background: var(--glass);
+    border-radius: 30px;
+    color: var(--white-soft);
+    font-size: 12px;
+    margin-bottom: 28px;
 }
 
 .status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--lavender);
-    box-shadow: 0 0 14px var(--lavender);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--lavender);
+    box-shadow: 0 0 14px var(--lavender);
 }
 
 .profile {
-    width: 125px;
-    height: 125px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 28px;
-    font-size: 50px;
-    font-weight: 800;
-    color: var(--white);
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    font-size: 50px;
+    font-weight: 800;
+    color: var(--white);
 
-    background:
-        radial-gradient(
-            circle at 35% 25%,
-            var(--lavender-light),
-            transparent 30%
-        ),
-        linear-gradient(
-            145deg,
-            var(--lavender-dark),
-            #27233b
-        );
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            var(--lavender-light),
+            transparent 30%
+        ),
+        linear-gradient(
+            145deg,
+            var(--lavender-dark),
+            #27233b
+        );
 
-    border: 2px solid rgba(255,255,255,0.45);
+    border: 2px solid rgba(255,255,255,0.45);
 
-    box-shadow:
-        0 0 35px rgba(185,167,255,0.25),
-        inset 0 0 30px rgba(255,255,255,0.08);
+    box-shadow:
+        0 0 35px rgba(185,167,255,0.25),
+        inset 0 0 30px rgba(255,255,255,0.08);
 
-    animation: floating 4s ease-in-out infinite;
+    animation: floating 4s ease-in-out infinite;
 }
 
 @keyframes floating {
 
-    0%,100% {
-        transform: translateY(0);
-    }
+    0%,100% {
+        transform: translateY(0);
+    }
 
-    50% {
-        transform: translateY(-8px);
-    }
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
 .hero h1 {
-    font-size: clamp(48px,8vw,86px);
-    line-height: 1.05;
-    letter-spacing: -4px;
-    margin-bottom: 18px;
-    font-weight: 800;
+    font-size: clamp(48px,8vw,86px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+    margin-bottom: 18px;
+    font-weight: 800;
 }
 
 .hero h1 span {
-    color: var(--lavender);
-    text-shadow: 0 0 35px rgba(185,167,255,0.25);
+    color: var(--lavender);
+    text-shadow: 0 0 35px rgba(185,167,255,0.25);
 }
 
 .hero h2 {
-    font-size: 21px;
-    font-weight: 400;
-    color: var(--white-soft);
-    margin-bottom: 20px;
+    font-size: 21px;
+    font-weight: 400;
+    color: var(--white-soft);
+    margin-bottom: 20px;
 }
 
 .hero p {
-    max-width: 650px;
-    color: #85858f;
-    line-height: 1.8;
-    font-size: 15px;
-    margin: 0 auto 32px;
+    max-width: 650px;
+    color: #85858f;
+    line-height: 1.8;
+    font-size: 15px;
+    margin: 0 auto 32px;
 }
 
 
 /* ================= BUTTONS ================= */
 
 .buttons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
 }
 
 .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 13px 23px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 23px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
 }
 
 .btn.primary {
-    background: var(--lavender);
-    color: var(--black);
+    background: var(--lavender);
+    color: var(--black);
 }
 
 .btn.primary:hover {
-    background: var(--lavender-light);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(185,167,255,0.25);
+    background: var(--lavender-light);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(185,167,255,0.25);
 }
 
 .btn.secondary {
-    border: 1px solid var(--border);
-    color: var(--white);
-    background: var(--glass);
+    border: 1px solid var(--border);
+    color: var(--white);
+    background: var(--glass);
 }
 
 .btn.secondary:hover {
-    border-color: var(--lavender);
-    transform: translateY(-3px);
+    border-color: var(--lavender);
+    transform: translateY(-3px);
+}
+
+
+/* ================= RESUME BUTTON ================= */
+
+.resume-btn {
+    position: relative;
+    border: 1px solid rgba(185,167,255,0.45);
+    color: var(--lavender-light);
+    background: rgba(185,167,255,0.06);
+    overflow: hidden;
+}
+
+.resume-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(185,167,255,0.15),
+        transparent
+    );
+    transform: translateX(-100%);
+    transition: 0.5s;
+}
+
+.resume-btn:hover::before {
+    transform: translateX(100%);
+}
+
+.resume-btn:hover {
+    color: var(--white);
+    border-color: var(--lavender);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(185,167,255,0.18);
+}
+
+
+/* ================= FLOATING RESUME ================= */
+
+.floating-resume {
+    position: fixed;
+    right: 25px;
+    bottom: 85px;
+    z-index: 1001;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 12px 17px;
+    border-radius: 30px;
+
+    text-decoration: none;
+    color: var(--black);
+    background: var(--lavender);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    border: 1px solid rgba(255,255,255,0.35);
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,0.45),
+        0 0 25px rgba(185,167,255,0.18);
+
+    transition: 0.3s ease;
+}
+
+.floating-resume:hover {
+    background: var(--lavender-light);
+    transform: translateY(-5px) scale(1.03);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.5),
+        0 0 35px rgba(185,167,255,0.3);
+}
+
+.floating-resume .resume-icon {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.floating-resume::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 7px;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+    background: var(--white);
+
+    box-shadow: 0 0 10px var(--white);
 }
 
 
 /* ================= SECTION TITLE ================= */
 
 .section-title {
-    text-align: center;
-    margin-bottom: 50px;
+    text-align: center;
+    margin-bottom: 50px;
 }
 
 .mini {
-    color: var(--lavender);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
+    color: var(--lavender);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
 }
 
 .section-title h2 {
-    font-size: clamp(35px,5vw,55px);
-    letter-spacing: -2px;
-    margin-bottom: 12px;
+    font-size: clamp(35px,5vw,55px);
+    letter-spacing: -2px;
+    margin-bottom: 12px;
 }
 
 .section-title h2 span {
-    color: var(--lavender);
+    color: var(--lavender);
 }
 
 .section-title p {
-    color: #85858f;
-    font-size: 14px;
+    color: #85858f;
+    font-size: 14px;
 }
 
 
 /* ================= ABOUT ================= */
 
 .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
 }
 
 .about-card {
-    padding: 35px;
+    padding: 35px;
 }
 
 .about-card h3 {
-    font-size: 22px;
-    margin-bottom: 16px;
+    font-size: 22px;
+    margin-bottom: 16px;
 }
 
 .about-card p {
-    color: #85858f;
-    line-height: 1.8;
-    font-size: 14px;
+    color: #85858f;
+    line-height: 1.8;
+    font-size: 14px;
 }
 
 .stats {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 15px;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
 }
 
 .stat {
-    padding: 28px;
-    text-align: center;
+    padding: 28px;
+    text-align: center;
 }
 
 .stat h3 {
-    font-size: 32px;
-    color: var(--lavender);
-    margin-bottom: 8px;
+    font-size: 32px;
+    color: var(--lavender);
+    margin-bottom: 8px;
 }
 
 .stat p {
-    color: #85858f;
-    font-size: 12px;
+    color: #85858f;
+    font-size: 12px;
 }
 
 
 /* ================= SKILLS ================= */
 
 .skills {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 15px;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
 }
 
 .skill {
-    padding: 20px 24px;
+    padding: 20px 24px;
 }
 
 .skill-top {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
 }
 
 .skill-name {
-    font-size: 14px;
+    font-size: 14px;
 }
 
 .percentage {
-    color: var(--lavender);
-    font-size: 12px;
+    color: var(--lavender);
+    font-size: 12px;
 }
 
 .progress {
-    height: 5px;
-    background: rgba(255,255,255,0.08);
-    border-radius: 10px;
-    overflow: hidden;
+    height: 5px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 .progress-bar {
-    height: 100%;
-    background: var(--lavender);
-    border-radius: 10px;
+    height: 100%;
+    background: var(--lavender);
+    border-radius: 10px;
 }
 
 
 /* ================= PROJECTS ================= */
 
 .projects {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 22px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
 }
 
 .project {
-    overflow: hidden;
-    transition: 0.35s;
+    overflow: hidden;
+    transition: 0.35s;
 }
 
 .project:hover {
-    transform: translateY(-8px);
-    border-color: rgba(185,167,255,0.35);
+    transform: translateY(-8px);
+    border-color: rgba(185,167,255,0.35);
 }
 
 .project-image {
-    height: 170px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 55px;
-    color: var(--lavender);
-    background:
-        radial-gradient(
-            circle,
-            rgba(185,167,255,0.13),
-            transparent 65%
-        );
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    color: var(--lavender);
+    background:
+        radial-gradient(
+            circle,
+            rgba(185,167,255,0.13),
+            transparent 65%
+        );
 }
 
 .project-content {
-    padding: 25px;
+    padding: 25px;
 }
 
 .project-content h3 {
-    font-size: 19px;
-    margin-bottom: 12px;
+    font-size: 19px;
+    margin-bottom: 12px;
 }
 
 .project-content p {
-    color: #85858f;
-    line-height: 1.7;
-    font-size: 13px;
-    margin-bottom: 18px;
+    color: #85858f;
+    line-height: 1.7;
+    font-size: 13px;
+    margin-bottom: 18px;
 }
 
 .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
 }
 
 .tag {
-    padding: 6px 10px;
-    border-radius: 20px;
-    font-size: 10px;
-    color: var(--lavender-light);
-    background: rgba(185,167,255,0.08);
-    border: 1px solid rgba(185,167,255,0.15);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    color: var(--lavender-light);
+    background: rgba(185,167,255,0.08);
+    border: 1px solid rgba(185,167,255,0.15);
 }
 
 
 /* ================= EDUCATION ================= */
 
 .education {
-    max-width: 900px;
-    margin: auto;
+    max-width: 900px;
+    margin: auto;
 }
 
 .education-card {
-    padding: 35px;
-    display: flex;
-    gap: 25px;
-    align-items: flex-start;
+    padding: 35px;
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
 }
 
 .education-icon {
-    min-width: 60px;
-    height: 60px;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--lavender);
-    font-size: 28px;
-    background: rgba(185,167,255,0.08);
-    border: 1px solid rgba(185,167,255,0.15);
+    min-width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lavender);
+    font-size: 28px;
+    background: rgba(185,167,255,0.08);
+    border: 1px solid rgba(185,167,255,0.15);
 }
 
 .education-content small {
-    color: var(--lavender);
-    letter-spacing: 2px;
-    font-size: 10px;
+    color: var(--lavender);
+    letter-spacing: 2px;
+    font-size: 10px;
 }
 
 .education-content h3 {
-    margin: 10px 0;
-    font-size: 20px;
+    margin: 10px 0;
+    font-size: 20px;
 }
 
 .education-content p {
-    color: #85858f;
-    line-height: 1.8;
-    font-size: 14px;
+    color: #85858f;
+    line-height: 1.8;
+    font-size: 14px;
 }
 
 
 /* ================= JOURNEY ================= */
 
 .timeline {
-    max-width: 850px;
-    margin: auto;
-    position: relative;
+    max-width: 850px;
+    margin: auto;
+    position: relative;
 }
 
 .timeline::before {
-    content: "";
-    position: absolute;
-    left: 11px;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: rgba(185,167,255,0.25);
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(185,167,255,0.25);
 }
 
 .timeline-item {
-    position: relative;
-    padding-left: 45px;
-    margin-bottom: 25px;
+    position: relative;
+    padding-left: 45px;
+    margin-bottom: 25px;
 }
 
 .timeline-dot {
-    position: absolute;
-    left: 5px;
-    top: 24px;
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    background: var(--lavender);
-    box-shadow: 0 0 15px rgba(185,167,255,0.6);
+    position: absolute;
+    left: 5px;
+    top: 24px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--lavender);
+    box-shadow: 0 0 15px rgba(185,167,255,0.6);
 }
 
 .timeline-card {
-    padding: 25px;
+    padding: 25px;
 }
 
 .timeline-card small {
-    color: var(--lavender);
-    font-size: 10px;
-    letter-spacing: 2px;
+    color: var(--lavender);
+    font-size: 10px;
+    letter-spacing: 2px;
 }
 
 .timeline-card h3 {
-    margin: 9px 0;
-    font-size: 19px;
+    margin: 9px 0;
+    font-size: 19px;
 }
 
 .timeline-card p {
-    color: #85858f;
-    font-size: 13px;
-    line-height: 1.7;
+    color: #85858f;
+    font-size: 13px;
+    line-height: 1.7;
 }
 
 
 /* ================= CONTACT ================= */
 
 .contact {
-    max-width: 800px;
-    margin: auto;
-    padding: 55px;
-    text-align: center;
+    max-width: 800px;
+    margin: auto;
+    padding: 55px;
+    text-align: center;
 }
 
 .contact > p {
-    color: #85858f;
-    line-height: 1.8;
-    margin-bottom: 25px;
+    color: #85858f;
+    line-height: 1.8;
+    margin-bottom: 25px;
 }
 
 .email-display {
-    font-size: 17px;
-    color: var(--lavender-light);
-    margin-bottom: 28px;
+    font-size: 17px;
+    color: var(--lavender-light);
+    margin-bottom: 28px;
 }
 
 .socials {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 30px;
 }
 
 .social {
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--white);
-    border: 1px solid var(--border);
-    background: var(--glass);
-    transition: 0.3s;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    border: 1px solid var(--border);
+    background: var(--glass);
+    transition: 0.3s;
 }
 
 .social:hover {
-    color: var(--lavender);
-    border-color: var(--lavender);
-    transform: translateY(-4px);
+    color: var(--lavender);
+    border-color: var(--lavender);
+    transform: translateY(-4px);
 }
 
 .social svg {
-    width: 21px;
-    height: 21px;
+    width: 21px;
+    height: 21px;
 }
 
 
 /* ================= FOOTER ================= */
 
 footer {
-    text-align: center;
-    padding: 30px;
-    color: #66666f;
-    font-size: 11px;
-    border-top: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+    padding: 30px;
+    color: #66666f;
+    font-size: 11px;
+    border-top: 1px solid rgba(255,255,255,0.06);
 }
 
 footer span {
-    color: var(--lavender);
+    color: var(--lavender);
 }
 
 
 /* ================= SCROLL TOP ================= */
 
 .top {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    color: var(--black);
-    background: var(--lavender);
-    font-size: 20px;
-    z-index: 1000;
-    transition: 0.3s;
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--black);
+    background: var(--lavender);
+    font-size: 20px;
+    z-index: 1000;
+    transition: 0.3s;
 }
 
 .top:hover {
-    background: var(--lavender-light);
-    transform: translateY(-4px);
+    background: var(--lavender-light);
+    transform: translateY(-4px);
 }
 
 
@@ -753,64 +850,84 @@ footer span {
 
 @media(max-width:850px) {
 
-    nav ul {
-        gap: 15px;
-    }
+    nav ul {
+        gap: 15px;
+    }
 
-    nav ul a {
-        font-size: 11px;
-    }
+    nav ul a {
+        font-size: 11px;
+    }
 
-    .projects {
-        grid-template-columns: 1fr;
-    }
+    .projects {
+        grid-template-columns: 1fr;
+    }
 
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
 
 }
 
 @media(max-width:600px) {
 
-    nav {
-        width: 94%;
-        padding: 12px 15px;
-    }
+    nav {
+        width: 94%;
+        padding: 12px 15px;
+    }
 
-    .logo {
-        font-size: 19px;
-    }
+    .logo {
+        font-size: 19px;
+    }
 
-    nav ul {
-        display: none;
-    }
+    nav ul {
+        display: none;
+    }
 
-    .nav-button {
-        padding: 8px 13px;
-        font-size: 10px;
-    }
+    .nav-button {
+        padding: 8px 13px;
+        font-size: 10px;
+    }
 
-    section {
-        padding-left: 5%;
-        padding-right: 5%;
-    }
+    section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
 
-    .hero h1 {
-        letter-spacing: -2px;
-    }
+    .hero h1 {
+        letter-spacing: -2px;
+    }
 
-    .skills {
-        grid-template-columns: 1fr;
-    }
+    .skills {
+        grid-template-columns: 1fr;
+    }
 
-    .education-card {
-        flex-direction: column;
-    }
+    .education-card {
+        flex-direction: column;
+    }
 
-    .contact {
-        padding: 35px 20px;
-    }
+    /* Floating Resume */
+
+    .floating-resume {
+        right: 18px;
+        bottom: 78px;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .floating-resume .resume-text {
+        display: none;
+    }
+
+    .floating-resume .resume-icon {
+        font-size: 19px;
+    }
+
+    .contact {
+        padding: 35px 20px;
+    }
 
 }
 
@@ -823,56 +940,56 @@ footer span {
 
 
 <!-- =====================================================
-     NAVBAR
+     NAVBAR
 ===================================================== -->
 
 <nav>
 
-    <div class="logo">
-        CST<span>.</span>
-    </div>
+    <div class="logo">
+        CST<span>.</span>
+    </div>
 
-    <ul>
+    <ul>
 
-        <li>
-            <a href="#home">Home</a>
-        </li>
+        <li>
+            <a href="#home">Home</a>
+        </li>
 
-        <li>
-            <a href="#about">About</a>
-        </li>
+        <li>
+            <a href="#about">About</a>
+        </li>
 
-        <li>
-            <a href="#skills">Skills</a>
-        </li>
+        <li>
+            <a href="#skills">Skills</a>
+        </li>
 
-        <li>
-            <a href="#projects">Projects</a>
-        </li>
+        <li>
+            <a href="#projects">Projects</a>
+        </li>
 
-        <li>
-            <a href="#education">Education</a>
-        </li>
+        <li>
+            <a href="#education">Education</a>
+        </li>
 
-        <li>
-            <a href="#contact">Contact</a>
-        </li>
+        <li>
+            <a href="#contact">Contact</a>
+        </li>
 
-    </ul>
+    </ul>
 
-    <a
-        href="mailto:charansaiteja.pvt@gmail.com"
-        class="nav-button">
+    <a
+        href="mailto:charansaiteja.pvt@gmail.com"
+        class="nav-button">
 
-        Contact Me
+        Contact Me
 
-    </a>
+    </a>
 
 </nav>
 
 
 <!-- =====================================================
-     HOME
+     HOME
 ===================================================== -->
 
 <section id="home" class="hero">
@@ -880,65 +997,79 @@ footer span {
 <div class="hero-inner">
 
 
-    <div class="status">
+    <div class="status">
 
-        <div class="status-dot"></div>
+        <div class="status-dot"></div>
 
-        Available for Internship Opportunities
+        Available for Internship Opportunities
 
-    </div>
-
-
-    <div class="profile">
-        CST
-    </div>
+    </div>
 
 
-    <h1>
-
-        M Charan
-
-        <span>
-            Sai Teja
-        </span>
-
-    </h1>
+    <div class="profile">
+        CST
+    </div>
 
 
-    <h2>
-        Computer Science Undergraduate
-    </h2>
+    <h1>
+
+        M Charan
+
+        <span>
+            Sai Teja
+        </span>
+
+    </h1>
 
 
-    <p>
-
-        B.Tech Computer Science student at Sai University with
-        a growing foundation in programming, data structures,
-        algorithms, web development and problem solving.
-
-    </p>
+    <h2>
+        Computer Science Undergraduate
+    </h2>
 
 
-    <div class="buttons">
+    <p>
 
-        <a
-            href="#projects"
-            class="btn primary">
+        B.Tech Computer Science student at Sai University with
+        a growing foundation in programming, data structures,
+        algorithms, web development and problem solving.
 
-            View Projects
-
-        </a>
+    </p>
 
 
-        <a
-            href="mailto:charansaiteja.pvt@gmail.com"
-            class="btn secondary">
+    <div class="buttons">
 
-            Get In Touch
+        <a
+            href="#projects"
+            class="btn primary">
 
-        </a>
+            View Projects
 
-    </div>
+        </a>
+
+
+        <a
+            href="mailto:charansaiteja.pvt@gmail.com"
+            class="btn secondary">
+
+            Get In Touch
+
+        </a>
+
+
+        <!-- RESUME BUTTON -->
+
+        <a
+            href="resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn resume-btn">
+
+            ↗ View Resume
+
+        </a>
+
+
+    </div>
 
 
 </div>
@@ -947,7 +1078,7 @@ footer span {
 
 
 <!-- =====================================================
-     ABOUT
+     ABOUT
 ===================================================== -->
 
 <section id="about">
@@ -955,113 +1086,115 @@ footer span {
 <div class="container">
 
 
-    <div class="section-title">
+    <div class="section-title">
 
-        <div class="mini">
-            About Me
-        </div>
+        <div class="mini">
+            About Me
+        </div>
 
-        <h2>
+        <h2>
 
-            A Little
+            A Little
 
-            <span>
-                About Me
-            </span>
+            <span>
+                About Me
+            </span>
 
-        </h2>
+        </h2>
 
-        <p>
-            Computer Science student focused on building practical skills
-        </p>
+        <p>
+            Computer Science student focused on building practical skills
+        </p>
 
-    </div>
-
-
-    <div class="about-grid">
+    </div>
 
 
-        <div class="glass about-card">
-
-            <h3>
-                Who I Am
-            </h3>
-
-            <p>
-
-                I am a Computer Science undergraduate at Sai University,
-                Chennai. I enjoy programming, solving algorithmic problems
-                and turning concepts learned in class into practical projects.
-
-                <br><br>
-
-                I currently work primarily with C and Python and have
-                basic-to-intermediate experience with C++, HTML, CSS,
-                JavaScript and SQL. I am continuously improving my
-                data structures, algorithms and software development skills.
-
-            </p>
-
-        </div>
+    <div class="about-grid">
 
 
-        <div class="stats">
+        <div class="glass about-card">
 
-            <div class="glass stat">
+            <h3>
+                Who I Am
+            </h3>
 
-                <h3>
-                    3+
-                </h3>
+            <p>
 
-                <p>
-                    Projects
-                </p>
+                I am a Computer Science undergraduate at Sai University,
+                Chennai. I enjoy programming, solving algorithmic problems
+                and turning concepts learned in class into practical projects.
 
-            </div>
+                <br><br>
 
+                I currently work primarily with C and Python and have
+                basic-to-intermediate experience with C++, HTML, CSS,
+                JavaScript and SQL. I am continuously improving my
+                data structures, algorithms and software development skills.
 
-            <div class="glass stat">
+            </p>
 
-                <h3>
-                    10+
-                </h3>
-
-                <p>
-                    Technologies
-                </p>
-
-            </div>
+        </div>
 
 
-            <div class="glass stat">
-
-                <h3>
-                    97.7%
-                </h3>
-
-                <p>
-                    Higher Secondary
-                </p>
-
-            </div>
+        <div class="stats">
 
 
-            <div class="glass stat">
+            <div class="glass stat">
 
-                <h3>
-                    2029
-                </h3>
+                <h3>
+                    3+
+                </h3>
 
-                <p>
-                    Expected Graduation
-                </p>
+                <p>
+                    Projects
+                </p>
 
-            </div>
-
-        </div>
+            </div>
 
 
-    </div>
+            <div class="glass stat">
+
+                <h3>
+                    10+
+                </h3>
+
+                <p>
+                    Technologies
+                </p>
+
+            </div>
+
+
+            <div class="glass stat">
+
+                <h3>
+                    97.7%
+                </h3>
+
+                <p>
+                    Higher Secondary
+                </p>
+
+            </div>
+
+
+            <div class="glass stat">
+
+                <h3>
+                    2029
+                </h3>
+
+                <p>
+                    Expected Graduation
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
 
 </div>
 
@@ -1069,7 +1202,7 @@ footer span {
 
 
 <!-- =====================================================
-     SKILLS
+     SKILLS
 ===================================================== -->
 
 <section id="skills">
@@ -1077,225 +1210,225 @@ footer span {
 <div class="container">
 
 
-    <div class="section-title">
+    <div class="section-title">
 
-        <div class="mini">
-            My Skills
-        </div>
+        <div class="mini">
+            My Skills
+        </div>
 
-        <h2>
+        <h2>
 
-            Technical
+            Technical
 
-            <span>
-                Skills
-            </span>
+            <span>
+                Skills
+            </span>
 
-        </h2>
+        </h2>
 
-        <p>
-            Technologies and concepts I am currently working with
-        </p>
+        <p>
+            Technologies and concepts I am currently working with
+        </p>
 
-    </div>
+    </div>
 
 
-    <div class="skills">
+    <div class="skills">
 
 
-        <div class="glass skill">
+        <div class="glass skill">
 
-            <div class="skill-top">
+            <div class="skill-top">
 
-                <span class="skill-name">
-                    C
-                </span>
+                <span class="skill-name">
+                    C
+                </span>
 
-                <span class="percentage">
-                    Intermediate
-                </span>
+                <span class="percentage">
+                    Intermediate
+                </span>
 
-            </div>
+            </div>
 
-            <div class="progress">
-                <div
-                    class="progress-bar"
-                    style="width:75%">
-                </div>
-            </div>
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    style="width:75%">
+                </div>
+            </div>
 
-        </div>
+        </div>
 
 
-        <div class="glass skill">
+        <div class="glass skill">
 
-            <div class="skill-top">
+            <div class="skill-top">
 
-                <span class="skill-name">
-                    Python
-                </span>
+                <span class="skill-name">
+                    Python
+                </span>
 
-                <span class="percentage">
-                    Intermediate
-                </span>
+                <span class="percentage">
+                    Intermediate
+                </span>
 
-            </div>
+            </div>
 
-            <div class="progress">
-                <div
-                    class="progress-bar"
-                    style="width:75%">
-                </div>
-            </div>
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    style="width:75%">
+                </div>
+            </div>
 
-        </div>
+        </div>
 
 
-        <div class="glass skill">
+        <div class="glass skill">
 
-            <div class="skill-top">
+            <div class="skill-top">
 
-                <span class="skill-name">
-                    C++
-                </span>
+                <span class="skill-name">
+                    C++
+                </span>
 
-                <span class="percentage">
-                    Basic
-                </span>
+                <span class="percentage">
+                    Basic
+                </span>
 
-            </div>
+            </div>
 
-            <div class="progress">
-                <div
-                    class="progress-bar"
-                    style="width:55%">
-                </div>
-            </div>
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    style="width:55%">
+                </div>
+            </div>
 
-        </div>
+        </div>
 
 
-        <div class="glass skill">
+        <div class="glass skill">
 
-            <div class="skill-top">
+            <div class="skill-top">
 
-                <span class="skill-name">
-                    HTML / CSS
-                </span>
+                <span class="skill-name">
+                    HTML / CSS
+                </span>
 
-                <span class="percentage">
-                    Intermediate
-                </span>
+                <span class="percentage">
+                    Intermediate
+                </span>
 
-            </div>
+            </div>
 
-            <div class="progress">
-                <div
-                    class="progress-bar"
-                    style="width:75%">
-                </div>
-            </div>
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    style="width:75%">
+                </div>
+            </div>
 
-        </div>
+        </div>
 
 
-        <div class="glass skill">
+        <div class="glass skill">
 
-            <div class="skill-top">
+            <div class="skill-top">
 
-                <span class="skill-name">
-                    JavaScript
-                </span>
+                <span class="skill-name">
+                    JavaScript
+                </span>
 
-                <span class="percentage">
-                    Basic
-                </span>
+                <span class="percentage">
+                    Basic
+                </span>
 
-            </div>
+            </div>
 
-            <div class="progress">
-                <div
-                    class="progress-bar"
-                    style="width:55%">
-                </div>
-            </div>
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    style="width:55%">
+                </div>
+            </div>
 
-        </div>
+        </div>
 
 
-        <div class="glass skill">
+        <div class="glass skill">
 
-            <div class="skill-top">
+            <div class="skill-top">
 
-                <span class="skill-name">
-                    SQL / MySQL
-                </span>
+                <span class="skill-name">
+                    SQL / MySQL
+                </span>
 
-                <span class="percentage">
-                    Basic
-                </span>
+                <span class="percentage">
+                    Basic
+                </span>
 
-            </div>
+            </div>
 
-            <div class="progress">
-                <div
-                    class="progress-bar"
-                    style="width:50%">
-                </div>
-            </div>
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    style="width:50%">
+                </div>
+            </div>
 
-        </div>
+        </div>
 
 
-        <div class="glass skill">
+        <div class="glass skill">
 
-            <div class="skill-top">
+            <div class="skill-top">
 
-                <span class="skill-name">
-                    Data Structures & Algorithms
-                </span>
+                <span class="skill-name">
+                    Data Structures & Algorithms
+                </span>
 
-                <span class="percentage">
-                    Intermediate
-                </span>
+                <span class="percentage">
+                    Intermediate
+                </span>
 
-            </div>
+            </div>
 
-            <div class="progress">
-                <div
-                    class="progress-bar"
-                    style="width:65%">
-                </div>
-            </div>
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    style="width:65%">
+                </div>
+            </div>
 
-        </div>
+        </div>
 
 
-        <div class="glass skill">
+        <div class="glass skill">
 
-            <div class="skill-top">
+            <div class="skill-top">
 
-                <span class="skill-name">
-                    Git & GitHub
-                </span>
+                <span class="skill-name">
+                    Git & GitHub
+                </span>
 
-                <span class="percentage">
-                    Basic
-                </span>
+                <span class="percentage">
+                    Basic
+                </span>
 
-            </div>
+            </div>
 
-            <div class="progress">
-                <div
-                    class="progress-bar"
-                    style="width:60%">
-                </div>
-            </div>
+            <div class="progress">
+                <div
+                    class="progress-bar"
+                    style="width:60%">
+                </div>
+            </div>
 
-        </div>
+        </div>
 
 
-    </div>
+    </div>
 
 
 </div>
@@ -1304,7 +1437,7 @@ footer span {
 
 
 <!-- =====================================================
-     PROJECTS
+     PROJECTS
 ===================================================== -->
 
 <section id="projects">
@@ -1312,157 +1445,157 @@ footer span {
 <div class="container">
 
 
-    <div class="section-title">
+    <div class="section-title">
 
-        <div class="mini">
-            Featured Work
-        </div>
+        <div class="mini">
+            Featured Work
+        </div>
 
-        <h2>
+        <h2>
 
-            My
+            My
 
-            <span>
-                Projects
-            </span>
+            <span>
+                Projects
+            </span>
 
-        </h2>
+        </h2>
 
-        <p>
-            Things I've built and experimented with
-        </p>
+        <p>
+            Things I've built and experimented with
+        </p>
 
-    </div>
-
-
-    <div class="projects">
+    </div>
 
 
-        <div class="glass project">
-
-            <div class="project-image">
-                ◈
-            </div>
-
-            <div class="project-content">
-
-                <h3>
-                    Travelling Salesman Problem Solver
-                </h3>
-
-                <p>
-
-                    Implemented a brute-force TSP solution for a
-                    weighted, fully connected graph using an adjacency
-                    matrix. Generates valid tours, calculates route
-                    costs and identifies the minimum-cost tour.
-
-                </p>
-
-                <div class="tags">
-
-                    <span class="tag">
-                        Python
-                    </span>
-
-                    <span class="tag">
-                        NetworkX
-                    </span>
-
-                    <span class="tag">
-                        Matplotlib
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
+    <div class="projects">
 
 
-        <div class="glass project">
+        <div class="glass project">
 
-            <div class="project-image">
-                ◇
-            </div>
+            <div class="project-image">
+                ◈
+            </div>
 
-            <div class="project-content">
+            <div class="project-content">
 
-                <h3>
-                    Student Management System
-                </h3>
+                <h3>
+                    Travelling Salesman Problem Solver
+                </h3>
 
-                <p>
+                <p>
 
-                    Console-based student record system supporting
-                    add, search, update and display operations using
-                    basic OOP concepts and file handling.
+                    Implemented a brute-force TSP solution for a
+                    weighted, fully connected graph using an adjacency
+                    matrix. Generates valid tours, calculates route
+                    costs and identifies the minimum-cost tour.
 
-                </p>
+                </p>
 
-                <div class="tags">
+                <div class="tags">
 
-                    <span class="tag">
-                        C / C++
-                    </span>
+                    <span class="tag">
+                        Python
+                    </span>
 
-                    <span class="tag">
-                        OOP
-                    </span>
+                    <span class="tag">
+                        NetworkX
+                    </span>
 
-                    <span class="tag">
-                        File Handling
-                    </span>
+                    <span class="tag">
+                        Matplotlib
+                    </span>
 
-                </div>
+                </div>
 
-            </div>
+            </div>
 
-        </div>
-
-
-        <div class="glass project">
-
-            <div class="project-image">
-                ✧
-            </div>
-
-            <div class="project-content">
-
-                <h3>
-                    Personal Portfolio Website
-                </h3>
-
-                <p>
-
-                    Responsive personal portfolio website presenting
-                    education, technical skills, projects and contact
-                    information. Published using GitHub Pages.
-
-                </p>
-
-                <div class="tags">
-
-                    <span class="tag">
-                        HTML
-                    </span>
-
-                    <span class="tag">
-                        CSS
-                    </span>
-
-                    <span class="tag">
-                        JavaScript
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
+        </div>
 
 
-    </div>
+        <div class="glass project">
+
+            <div class="project-image">
+                ◇
+            </div>
+
+            <div class="project-content">
+
+                <h3>
+                    Student Management System
+                </h3>
+
+                <p>
+
+                    Console-based student record system supporting
+                    add, search, update and display operations using
+                    basic OOP concepts and file handling.
+
+                </p>
+
+                <div class="tags">
+
+                    <span class="tag">
+                        C / C++
+                    </span>
+
+                    <span class="tag">
+                        OOP
+                    </span>
+
+                    <span class="tag">
+                        File Handling
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="glass project">
+
+            <div class="project-image">
+                ✧
+            </div>
+
+            <div class="project-content">
+
+                <h3>
+                    Personal Portfolio Website
+                </h3>
+
+                <p>
+
+                    Responsive personal portfolio website presenting
+                    education, technical skills, projects and contact
+                    information. Published using GitHub Pages.
+
+                </p>
+
+                <div class="tags">
+
+                    <span class="tag">
+                        HTML
+                    </span>
+
+                    <span class="tag">
+                        CSS
+                    </span>
+
+                    <span class="tag">
+                        JavaScript
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
 
 </div>
 
@@ -1470,7 +1603,7 @@ footer span {
 
 
 <!-- =====================================================
-     EDUCATION
+     EDUCATION
 ===================================================== -->
 
 <section id="education">
@@ -1478,70 +1611,70 @@ footer span {
 <div class="container">
 
 
-    <div class="section-title">
+    <div class="section-title">
 
-        <div class="mini">
-            Education
-        </div>
+        <div class="mini">
+            Education
+        </div>
 
-        <h2>
+        <h2>
 
-            My
+            My
 
-            <span>
-                Education
-            </span>
+            <span>
+                Education
+            </span>
 
-        </h2>
+        </h2>
 
-        <p>
-            My academic journey
-        </p>
+        <p>
+            My academic journey
+        </p>
 
-    </div>
-
-
-    <div class="education">
+    </div>
 
 
-        <div class="glass education-card">
+    <div class="education">
 
 
-            <div class="education-icon">
-                ◇
-            </div>
+        <div class="glass education-card">
 
 
-            <div class="education-content">
-
-                <small>
-                    CURRENT
-                </small>
-
-                <h3>
-                    SAI UNIVERSITY — B.TECH COMPUTER SCIENCE
-                </h3>
-
-                <p>
-
-                    Currently pursuing a B.Tech in Computer Science
-                    at Sai University, Chennai.
-
-                    <br><br>
-
-                    Higher Secondary: 97.7%<br>
-                    Secondary: 96.83%<br>
-                    Expected Graduation: 2029
-
-                </p>
-
-            </div>
+            <div class="education-icon">
+                ◇
+            </div>
 
 
-        </div>
+            <div class="education-content">
+
+                <small>
+                    CURRENT
+                </small>
+
+                <h3>
+                    SAI UNIVERSITY — B.TECH COMPUTER SCIENCE
+                </h3>
+
+                <p>
+
+                    Currently pursuing a B.Tech in Computer Science
+                    at Sai University, Chennai.
+
+                    <br><br>
+
+                    Higher Secondary: 97.7%<br>
+                    Secondary: 96.83%<br>
+                    Expected Graduation: 2029
+
+                </p>
+
+            </div>
 
 
-    </div>
+        </div>
+
+
+    </div>
 
 </div>
 
@@ -1549,7 +1682,7 @@ footer span {
 
 
 <!-- =====================================================
-     LEARNING JOURNEY
+     LEARNING JOURNEY
 ===================================================== -->
 
 <section id="experience">
@@ -1557,111 +1690,111 @@ footer span {
 <div class="container">
 
 
-    <div class="section-title">
+    <div class="section-title">
 
-        <div class="mini">
-            My Journey
-        </div>
+        <div class="mini">
+            My Journey
+        </div>
 
-        <h2>
+        <h2>
 
-            Learning &
+            Learning &
 
-            <span>
-                Development
-            </span>
+            <span>
+                Development
+            </span>
 
-        </h2>
+        </h2>
 
-        <p>
-            My current technical learning journey
-        </p>
+        <p>
+            My current technical learning journey
+        </p>
 
-    </div>
-
-
-    <div class="timeline">
+    </div>
 
 
-        <div class="timeline-item">
-
-            <div class="timeline-dot"></div>
-
-            <div class="glass timeline-card">
-
-                <small>
-                    2026 — PRESENT
-                </small>
-
-                <h3>
-                    Web Development
-                </h3>
-
-                <p>
-
-                    Building responsive websites and strengthening
-                    frontend fundamentals using HTML, CSS and JavaScript.
-
-                </p>
-
-            </div>
-
-        </div>
+    <div class="timeline">
 
 
-        <div class="timeline-item">
+        <div class="timeline-item">
 
-            <div class="timeline-dot"></div>
+            <div class="timeline-dot"></div>
 
-            <div class="glass timeline-card">
+            <div class="glass timeline-card">
 
-                <small>
-                    CURRENT
-                </small>
+                <small>
+                    2026 — PRESENT
+                </small>
 
-                <h3>
-                    Programming & Computer Science
-                </h3>
+                <h3>
+                    Web Development
+                </h3>
 
-                <p>
+                <p>
 
-                    Strengthening C and Python skills while studying
-                    data structures, algorithms, OOP and databases.
+                    Building responsive websites and strengthening
+                    frontend fundamentals using HTML, CSS and JavaScript.
 
-                </p>
+                </p>
 
-            </div>
+            </div>
 
-        </div>
-
-
-        <div class="timeline-item">
-
-            <div class="timeline-dot"></div>
-
-            <div class="glass timeline-card">
-
-                <small>
-                    PROJECT-BASED LEARNING
-                </small>
-
-                <h3>
-                    Building Practical Projects
-                </h3>
-
-                <p>
-
-                    Applying classroom concepts through programming,
-                    graph algorithms and small software projects.
-
-                </p>
-
-            </div>
-
-        </div>
+        </div>
 
 
-    </div>
+        <div class="timeline-item">
+
+            <div class="timeline-dot"></div>
+
+            <div class="glass timeline-card">
+
+                <small>
+                    CURRENT
+                </small>
+
+                <h3>
+                    Programming & Computer Science
+                </h3>
+
+                <p>
+
+                    Strengthening C and Python skills while studying
+                    data structures, algorithms, OOP and databases.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-dot"></div>
+
+            <div class="glass timeline-card">
+
+                <small>
+                    PROJECT-BASED LEARNING
+                </small>
+
+                <h3>
+                    Building Practical Projects
+                </h3>
+
+                <p>
+
+                    Applying classroom concepts through programming,
+                    graph algorithms and small software projects.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
 
 </div>
 
@@ -1669,7 +1802,7 @@ footer span {
 
 
 <!-- =====================================================
-     CONTACT
+     CONTACT
 ===================================================== -->
 
 <section id="contact">
@@ -1677,126 +1810,126 @@ footer span {
 <div class="container">
 
 
-    <div class="glass contact">
+    <div class="glass contact">
 
 
-        <div class="section-title">
+        <div class="section-title">
 
-            <div class="mini">
-                Get In Touch
-            </div>
+            <div class="mini">
+                Get In Touch
+            </div>
 
-            <h2>
+            <h2>
 
-                Let's Build Something
+                Let's Build Something
 
-                <span>
-                    Great
-                </span>
+                <span>
+                    Great
+                </span>
 
-            </h2>
+            </h2>
 
-        </div>
-
-
-        <p>
-
-            Interested in collaborating, discussing a project,
-            or connecting about an internship opportunity?
-            Feel free to reach out.
-
-        </p>
+        </div>
 
 
-        <div class="email-display">
+        <p>
 
-            charansaiteja.pvt@gmail.com
+            Interested in collaborating, discussing a project,
+            or connecting about an internship opportunity?
+            Feel free to reach out.
 
-        </div>
-
-
-        <div class="buttons">
-
-            <a
-                href="mailto:charansaiteja.pvt@gmail.com"
-                class="btn primary">
-
-                Send Email
-
-            </a>
-
-        </div>
+        </p>
 
 
-        <!-- SOCIAL LINKS -->
+        <div class="email-display">
 
-        <div class="socials">
+            charansaiteja.pvt@gmail.com
 
-
-            <!-- GITHUB -->
-
-            <a
-                href="https://github.com/charansaiteja-m"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social"
-                aria-label="GitHub">
-
-                <svg viewBox="0 0 24 24">
-
-                    <path
-                        fill="currentColor"
-                        d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.85 10.91.57.1.78-.25.78-.55v-2.13c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.52-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.06 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.77.11 3.06.73.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.07.78 2.16v3.2c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
-
-                </svg>
-
-            </a>
+        </div>
 
 
-            <!-- LINKEDIN -->
+        <div class="buttons">
 
-            <a
-                href="https://www.linkedin.com/in/charan-sai-teja-m-734a933bb/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social"
-                aria-label="LinkedIn">
+            <a
+                href="mailto:charansaiteja.pvt@gmail.com"
+                class="btn primary">
 
-                <svg viewBox="0 0 24 24">
+                Send Email
 
-                    <path
-                        fill="currentColor"
-                        d="M20.45 20.45h-3.56v-5.58c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.68H9.34V8.98h3.42v1.57h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.29 2.38 4.29 5.47v6.28ZM5.32 7.41a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM3.54 20.45H7.1V8.98H3.54v11.47ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46C23.21 24 24 23.23 24 22.27V1.73C24 .77 23.21 0 22.23 0Z"/>
+            </a>
 
-                </svg>
-
-            </a>
+        </div>
 
 
-            <!-- INSTAGRAM -->
+        <!-- SOCIAL LINKS -->
 
-            <a
-                href="https://www.instagram.com/charann_reddy18/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social"
-                aria-label="Instagram">
-
-                <svg viewBox="0 0 24 24">
-
-                    <path
-                        fill="currentColor"
-                        d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0-6 0Z"/>
-
-                </svg>
-
-            </a>
+        <div class="socials">
 
 
-        </div>
+            <!-- GITHUB -->
+
+            <a
+                href="https://github.com/charansaiteja-m"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social"
+                aria-label="GitHub">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        fill="currentColor"
+                        d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.85 10.91.57.1.78-.25.78-.55v-2.13c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.52-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.06 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.77.11 3.06.73.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.07.78 2.16v3.2c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+
+                </svg>
+
+            </a>
 
 
-    </div>
+            <!-- LINKEDIN -->
+
+            <a
+                href="https://www.linkedin.com/in/charan-sai-teja-m-734a933bb/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social"
+                aria-label="LinkedIn">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        fill="currentColor"
+                        d="M20.45 20.45h-3.56v-5.58c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.68H9.34V8.98h3.42v1.57h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.29 2.38 4.29 5.47v6.28ZM5.32 7.41a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM3.54 20.45H7.1V8.98H3.54v11.47ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46C23.21 24 24 23.23 24 22.27V1.73C24 .77 23.21 0 22.23 0Z"/>
+
+                </svg>
+
+            </a>
+
+
+            <!-- INSTAGRAM -->
+
+            <a
+                href="https://www.instagram.com/charann_reddy18/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social"
+                aria-label="Instagram">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        fill="currentColor"
+                        d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0-6 0Z"/>
+
+                </svg>
+
+            </a>
+
+
+        </div>
+
+
+    </div>
 
 </div>
 
@@ -1804,31 +1937,52 @@ footer span {
 
 
 <!-- =====================================================
-     FOOTER
+     FOOTER
 ===================================================== -->
 
 <footer>
 
-    © 2026
+    © 2026
 
-    <span>
-        M Charan Sai Teja
-    </span>
+    <span>
+        M Charan Sai Teja
+    </span>
 
-    — SAI UNIVERSITY
+    — SAI UNIVERSITY
 
 </footer>
 
 
 <!-- =====================================================
-     SCROLL TOP
+     FLOATING RESUME BUTTON
+     Opens resume.pdf from the same GitHub repository
 ===================================================== -->
 
 <a
-    href="#home"
-    class="top">
+    href="resume.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-resume"
+    aria-label="View Resume">
 
-    ↑
+    <span class="resume-icon">↗</span>
+
+    <span class="resume-text">
+        Resume
+    </span>
+
+</a>
+
+
+<!-- =====================================================
+     SCROLL TOP
+===================================================== -->
+
+<a
+    href="#home"
+    class="top">
+
+    ↑
 
 </a>
 
